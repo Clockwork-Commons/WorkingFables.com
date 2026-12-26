@@ -1,0 +1,149 @@
+/* WorkingFables.com. The look of TheDueDateBook.com, widened to five books: each book keeps its cover's color,
+   its tab is that color, and its page opens in it. Crimson Text, Archivo Black, and Inter (SIL Open Font License). */
+@font-face{font-family:Crimson;src:url(fonts/CrimsonText-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Crimson;src:url(fonts/CrimsonText-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Crimson;src:url(fonts/CrimsonText-SemiBold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url(fonts/ArchivoBlack-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{color-scheme:light;--ink:#15120F;--bone:#FFFDF6;--tint:#F6F0E1;--rule:#D8D2C6;--quiet:#5d574e;--yel:#FFC61A;--red:#B8230F;
+  --ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Archivo Black",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html{background:var(--ink)}body{margin:0;background:var(--bone);color:var(--ink);font:1.2rem/1.6 Crimson,Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0}
+p,li,small,.sub{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.15em}
+.nw{white-space:nowrap}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(72rem,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bone);padding:.5rem .8rem;z-index:9}
+.draftbar{background:var(--red);color:#fff;font:.9rem/1.35 var(--ui);padding:.4rem 1.25rem;display:flex;gap:.4rem 1.2rem;align-items:center;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:8}
+.draftbar p{margin:0}.draftbar button{font:600 .9rem var(--ui);min-height:36px;padding:0 .9rem;background:transparent;color:#fff;border:2px solid #fff;cursor:pointer}
+.draftbar button+button{border-left:0}.draftbar button[aria-pressed=true]{background:#fff;color:var(--red)}
+.draftbar button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.is-now .out,.is-out .now{display:none!important}
+.view:has(.out) .five{background:transparent}.is-now .five{background:var(--tint)}
+
+/* the tabs: one color each, and the open one runs into its page */
+.top{background:var(--ink);color:var(--bone);position:relative}
+.mast{display:flex;align-items:center;gap:.5rem 1.6rem;min-height:4rem}
+.brand{font:1.35rem/1 var(--display);color:var(--yel);text-decoration:none;margin-right:auto;padding:.6rem 0}
+.wide{display:flex;gap:1.6rem;font:600 .95rem var(--ui)}.wide a{text-decoration:none;padding:.7rem 0}.wide a:hover{text-decoration:underline}
+.buy,.menu,.bars{flex:none}
+.buy{background:var(--yel);color:var(--ink);font:600 .95rem/1 var(--ui);text-decoration:none;padding:.85rem 1rem;white-space:nowrap}.buy:hover{background:#fff}
+.menu{display:none;font:600 .95rem/1 var(--ui)}
+.menu summary{display:flex;align-items:center;gap:.55rem;cursor:pointer;list-style:none;border:2px solid var(--yel);padding:.72rem .8rem}
+.menu summary::-webkit-details-marker{display:none}.menu[open] summary{color:var(--yel)}
+.bars{width:15px;min-width:15px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+.menu nav{position:absolute;left:0;right:0;top:100%;z-index:7;background:var(--ink);display:grid;padding:.2rem 1.25rem .9rem;border-bottom:4px solid var(--yel);font-size:1.08rem;line-height:1.3}
+.menu nav a{text-decoration:none;padding:.85rem 0;border-bottom:1px solid #ffffff2e}.menu nav a:last-child{border:0}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:end}
+.tabs a{background:var(--c);color:var(--ink);text-decoration:none;font:1.02rem/1.1 var(--display);padding:.8rem .7rem;border-radius:8px 8px 0 0;text-align:center;margin-top:10px}
+.tabs a:hover{padding-top:calc(.8rem + 5px);margin-top:5px}
+.tabs a[aria-current]{padding-block:calc(.8rem + 5px) calc(.8rem + 0px);margin-top:5px;box-shadow:0 1px 0 var(--c)}
+.home .hero{background:var(--ink);color:var(--bone);padding:clamp(1.6rem,4vw,3rem) 0 clamp(1.8rem,4vw,3rem)}
+
+/* home */
+.hero h1{font-size:clamp(2.5rem,7.5vw,5rem);color:inherit}
+.home .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.2rem 3rem;align-items:center}
+.home .hero p{margin:0;font-size:1.35rem;line-height:1.45}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--ink)}
+.shelf a{display:block;text-decoration:none;background:var(--c);color:var(--ink)}
+.shelf img{width:100%}
+.shelf a:hover img{opacity:.88}
+.heard{list-style:none;margin:1.8rem 0 0;padding:0;border-top:3px solid var(--ink)}
+.heard a{display:grid;grid-template-columns:3.6rem minmax(0,1.7fr) minmax(0,1fr);gap:1.4rem;align-items:center;text-decoration:none;border-bottom:1px solid var(--ink)}
+.heard .chip{background:var(--c);align-self:stretch;min-height:5rem;display:grid;place-items:center;font:1.5rem var(--display)}
+.heard q{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.2;quotes:"“" "”"}
+.heard b{font:1.1rem/1.2 var(--display)}
+.heard small{display:block;font:.92rem/1.4 var(--ui);color:var(--quiet);margin-top:.2rem}
+.heard a:hover{background:var(--tint)}
+.sheet{padding:clamp(2.4rem,5vw,4rem) 0}
+.sheet.tint{background:var(--tint)}
+.sheet h2{text-wrap:balance;font-size:clamp(1.55rem,3.6vw,2.3rem);margin-bottom:.8rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 2.4rem}
+.sheet h2+.cols{margin-top:1.4rem}.cols h3{font-size:1.15rem;margin-bottom:.4rem}.cols p{margin:0}
+
+/* a book */
+.book .hero{background:var(--c);padding:clamp(1.8rem,4vw,3.4rem) 0 clamp(2.4rem,5vw,3.8rem)}
+.book .hero .in{display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:clamp(1.8rem,5vw,4rem);align-items:center}
+.book .hero img{box-shadow:12px 12px 0 var(--ink)}
+.book .hero h1{font-size:clamp(2.1rem,5.4vw,3.9rem);text-wrap:balance}
+.book .hero h1 span{display:block}
+.sub{font-size:1.35rem;line-height:1.35;margin:1.2rem 0 1.4rem;max-width:33rem}
+.status{display:inline-block;background:var(--ink);color:var(--bone);font:600 1rem/1.3 var(--ui);padding:.75rem 1.1rem;margin:0}
+.after{font:.98rem/1.5 var(--ui);margin:.9rem 0 0;max-width:30rem}
+.story{max-width:40rem;margin-inline:auto}
+.story p{margin:0 0 1em}.story p:first-child{font-size:1.45rem;line-height:1.42}
+.story .pull{font-size:1.4rem;line-height:1.4;font-style:italic;border-left:6px solid var(--red);padding:.2rem 0 .2rem 1.1rem;margin:1.4em 0}
+.say{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:3px;background:var(--ink);border:3px solid var(--ink)}
+.say li{background:var(--bone);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.say q{font:1.12rem/1.25 var(--display);quotes:"“" "”";padding:1rem 1.1rem;background:var(--c);display:flex;align-items:center}
+.say q::before,.say q::after{content:""}
+.say p{margin:0;padding:1rem 1.2rem;font:1rem/1.5 var(--ui)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem}
+.two ul{margin:0;padding-left:1.1em}.two li{margin-bottom:.5em}
+.two p{margin:0 0 .8em}
+.facts{font:.95rem/1.55 var(--ui)}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pager a{background:var(--c);text-decoration:none;padding:1.3rem 1.5rem;font:1.15rem/1.2 var(--display)}
+.pager a:last-child{text-align:right}
+.pager small{display:block;font:.9rem/1.3 var(--ui);margin-bottom:.2rem}
+.pager a:hover{text-decoration:underline}
+.lead{margin:0 0 1rem;max-width:44rem}
+.sheet h2+.lead{margin-top:-.2rem}
+.btn{display:inline-block;font:600 1.05rem/1.2 var(--ui);text-decoration:none;padding:.95rem 1.35rem;border:3px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bone)}.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.btn.line:hover{background:var(--ink);color:var(--bone)}
+.act{margin:0;display:flex;flex-wrap:wrap;gap:.7rem}
+.book .hero .after:has(a){line-height:2}.book .hero .after a{font-weight:600}
+[id$=print],[id$=free],[id$=tools]{scroll-margin-top:3.4rem}
+/* the offer: one book, one price, one button */
+.give{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:1.6rem 3rem;align-items:start}
+.pick{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:2.2rem;align-items:center;background:var(--bone);border:4px solid var(--ink);box-shadow:12px 12px 0 var(--c);padding:clamp(1.2rem,3vw,2.2rem);margin:0 12px 12px 0}
+.pick p{font:1.02rem/1.5 var(--ui);margin:0 0 .9rem}.pick .who{font-weight:600;margin:0}.pick h3{font-size:1.8rem;margin:.3rem 0}
+.pick .price{font:1.7rem/1.2 var(--display);margin:0 0 .7rem}.pick .unset{font:600 1rem var(--ui);border:2px dashed var(--red);color:var(--red);display:inline-block;padding:.35rem .6rem}
+.pick .act{margin-bottom:1rem}.pick .teamline{margin:0}.pick .kin{margin:.9rem 0 0;color:var(--quiet)}
+/* the free pages: a plain list of links */
+.strong{font:600 1.05rem var(--ui)}
+.dl{border-top:3px solid var(--ink);margin-top:1.8rem;padding-top:1.3rem}
+.dl h3{font-size:1.35rem;margin-bottom:.15rem}.dl .kind{font:.95rem/1.4 var(--ui);color:var(--quiet);margin:0 0 1rem}.dl h4{font:600 1rem/1.3 var(--ui);margin:0 0 .35rem;break-after:avoid}
+.lists{columns:2;column-gap:3.5rem}
+.lists ul{list-style:none;margin:0 0 1.4rem;padding:0}
+.lists li{break-inside:avoid;padding:.42rem 0;line-height:1.35}.lists li a{font-weight:700}.lists li span{color:var(--quiet)}
+.all{margin:.2rem 0 0}
+.ask{background:var(--c);padding:clamp(1.8rem,4vw,3rem) 0}.askline{font:clamp(1.35rem,3.2vw,1.95rem)/1.22 var(--display);margin:0 0 1.2rem;max-width:46rem;text-wrap:balance}
+/* the two plain pages */
+.plainhero{background:var(--ink);color:var(--bone);padding:clamp(1.8rem,4vw,3rem) 0}.plainhero h1{font-size:clamp(2rem,5.4vw,3.6rem)}.plainhero p{margin:.8rem 0 0;font-size:1.35rem;max-width:40rem}
+.plain ol{margin:0;padding-left:1.2em}.plain ol li{margin-bottom:.6em}
+.short a{grid-template-columns:3.6rem minmax(0,1fr)}
+dl{margin:0}dl div{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.3rem 1.4rem;padding:1rem 0;border-top:1px solid var(--ink)}dt{font:600 1rem/1.6 var(--ui)}dd{margin:0}
+.foot{background:var(--ink);color:#d9d2c4;padding:2.4rem 0;font:.92rem/1.6 var(--ui)}
+.foot .in{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:1.6rem 3rem}
+.foot .imprint{display:flex;gap:.9rem;align-items:flex-start}.foot p{margin:0 0 .7rem}.foot a{color:var(--yel)}
+[hidden]{display:none!important}
+
+@media(max-width:46rem){
+  body{font-size:1.12rem}
+  .tabs{gap:2px}.tabs a{font-size:.82rem;letter-spacing:-.025em;padding:.65rem .1rem;border-radius:6px 6px 0 0}
+  .tabs a span{display:block}
+  .home .hero .in,.book .hero .in,.two,.cols,.foot .in{grid-template-columns:minmax(0,1fr)}
+  .home .hero p{font-size:1.2rem}
+  .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+  .shelf a{flex:0 0 62%;scroll-snap-align:start}
+  .book .hero img{width:min(15rem,70%);box-shadow:9px 9px 0 var(--ink)}
+  .heard a{grid-template-columns:2.6rem minmax(0,1fr);gap:.2rem 1rem}
+  .heard .chip{grid-row:1/3;font-size:1.2rem}.heard q{padding-top:.8rem}.heard a>span:last-child{padding-bottom:.8rem}
+  .say li{grid-template-columns:minmax(0,1fr)}
+  .wide{display:none}.menu{display:block}.mast{gap:.6rem;min-height:3.7rem}.brand{font-size:1.1rem;line-height:1.05}
+  .buy{padding:.8rem .75rem;font-size:.9rem}.menu summary{padding:.67rem .65rem;font-size:.9rem}
+  .give{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:minmax(0,1fr);gap:1.4rem;box-shadow:8px 8px 0 var(--c)}.pick img{width:11rem}
+  .lists{columns:1}.short a{grid-template-columns:2.6rem minmax(0,1fr)}.short .chip{grid-row:auto}.short a>span:last-child{padding:.8rem 0}
+  dl div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* one color to a book */
+.k-the-due-date{--c:#FFC61A}.k-safe-passage{--c:#56BDF0}.k-fair-point{--c:#4FC98A}.k-kind-regards{--c:#FF93B5}.k-first-chair{--c:#FF7D45}.k-none{--c:var(--tint)}
